@@ -15,34 +15,40 @@ export default async function handler(req, res) {
   }
 
   try {
-    const url = `https://maps.googleapis.com/maps/api/place/details/json?place_id=${PLACE_ID}&fields=name,rating,user_ratings_total,reviews&language=es&key=${API_KEY}`;
-    const r = await fetch(url);
-    const data = await r.json();
+    // Places API (New): GET /v1/places/{id} con field mask
+    const url = `https://places.googleapis.com/v1/places/${PLACE_ID}?languageCode=es`;
+    const r = await fetch(url, {
+      headers: {
+        'X-Goog-Api-Key': API_KEY,
+        'X-Goog-FieldMask': 'rating,userRatingCount,reviews'
+      }
+    });
+    const result = await r.json();
 
-    if (data.status !== 'OK') {
-      return emptyResponse(res, 'Google Places respondio: ' + data.status);
+    if (!r.ok) {
+      const msg = (result.error && (result.error.status || result.error.message)) || r.status;
+      return emptyResponse(res, 'Google Places respondio: ' + msg);
     }
 
-    const result = data.result;
     const allReviews = result.reviews || [];
 
     // Solo 4 y 5 estrellas, ordenadas por mas recientes
     const filtered = allReviews
       .filter(rv => rv.rating >= 4)
-      .sort((a, b) => b.time - a.time)
+      .sort((a, b) => new Date(b.publishTime) - new Date(a.publishTime))
       .slice(0, 8)
       .map(rv => ({
-        author: rv.author_name,
+        author: rv.authorAttribution && rv.authorAttribution.displayName,
         rating: rv.rating,
-        text: rv.text,
-        relativeTime: rv.relative_time_description,
-        profilePhoto: rv.profile_photo_url || null
+        text: (rv.text && rv.text.text) || (rv.originalText && rv.originalText.text) || '',
+        relativeTime: rv.relativePublishTimeDescription,
+        profilePhoto: (rv.authorAttribution && rv.authorAttribution.photoUri) || null
       }));
 
     res.setHeader('Cache-Control', 's-maxage=21600, stale-while-revalidate'); // 6h cache
     return res.status(200).json({
       overallRating: result.rating,
-      totalRatings: result.user_ratings_total,
+      totalRatings: result.userRatingCount,
       reviews: filtered
     });
   } catch (err) {
