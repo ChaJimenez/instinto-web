@@ -1,11 +1,17 @@
 // Vercel Serverless Function: /api/reviews
 // Obtiene resenas reales de Google Places, filtra 4-5 estrellas, cachea 6h.
+function emptyResponse(res, error) {
+  res.setHeader('Cache-Control', 's-maxage=300');
+  return res.status(200).json({ error, reviews: [] });
+}
+
 export default async function handler(req, res) {
   const API_KEY = process.env.GOOGLE_PLACES_API_KEY;
   const PLACE_ID = 'ChIJieEWLrr_0YURXs1BpLWBJhc'; // INSTINTO, Roma Norte
 
   if (!API_KEY) {
-    return res.status(500).json({ error: 'Falta GOOGLE_PLACES_API_KEY en variables de entorno de Vercel' });
+    // 200 (no 500) para que Google no lo reporte como error de servidor; la landing ignora la seccion si no hay resenas.
+    return emptyResponse(res, 'Falta GOOGLE_PLACES_API_KEY en variables de entorno de Vercel');
   }
 
   try {
@@ -14,7 +20,7 @@ export default async function handler(req, res) {
     const data = await r.json();
 
     if (data.status !== 'OK') {
-      return res.status(502).json({ error: 'Google Places respondio: ' + data.status });
+      return emptyResponse(res, 'Google Places respondio: ' + data.status);
     }
 
     const result = data.result;
@@ -40,6 +46,6 @@ export default async function handler(req, res) {
       reviews: filtered
     });
   } catch (err) {
-    return res.status(500).json({ error: 'Error interno: ' + err.message });
+    return emptyResponse(res, 'Error interno: ' + err.message);
   }
 }
