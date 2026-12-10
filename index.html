@@ -768,5 +768,13 @@ fetch('/api/reviews')
   .catch(err => console.error('Error cargando reseñas:', err));
 </script>
 
+<style>
+.wa-float{position:fixed;left:clamp(14px,2.5vw,28px);bottom:clamp(14px,2.5vw,28px);z-index:300;display:inline-flex;align-items:center;gap:10px;padding:14px 20px;min-height:48px;background:#25D366;color:#fff;font-family:var(--font-body,sans-serif);font-size:16px;font-weight:700;line-height:1;text-decoration:none;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:background .2s ease,transform .2s ease}
+.wa-float:hover{background:#1ea853;transform:translateY(-2px)}
+.wa-float svg{flex-shrink:0}
+@media(max-width:700px){.wa-float{bottom:68px;padding:13px 16px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){.wa-float{transition:none}.wa-float:hover{transform:none}}
+</style>
+<a href="https://wa.me/525539173066?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Instinto" target="_blank" rel="noopener" class="wa-float" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" fill="currentColor"><path d="M16.04 3C9.4 3 4 8.4 4 15.04c0 2.12.55 4.19 1.6 6.02L4 28l7.1-1.86a12 12 0 0 0 4.94 1.06h.01C22.69 27.2 28 21.8 28 15.16 28 8.5 22.7 3 16.04 3zm0 22.1h-.01a10 10 0 0 1-5.1-1.4l-.37-.22-4.21 1.1 1.13-4.1-.24-.38a9.9 9.9 0 0 1-1.52-5.3c0-5.5 4.5-9.97 10.03-9.97 2.68 0 5.2 1.04 7.09 2.93a9.9 9.9 0 0 1 2.93 7.05c0 5.5-4.5 9.99-10.03 9.99zm5.5-7.48c-.3-.15-1.78-.88-2.05-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.95 1.18-.18.2-.35.23-.65.08-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.18-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.08-.15-.68-1.64-.93-2.25-.24-.58-.5-.5-.68-.51h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.1 3.2 5.08 4.5.7.3 1.26.48 1.7.62.72.23 1.37.2 1.88.12.58-.09 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.08-.12-.28-.2-.58-.35z"/></svg><span>¡Escríbenos!</span></a>
 </body>
 </html>
