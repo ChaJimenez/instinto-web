@@ -664,14 +664,22 @@ footer{background:#111;padding:36px 0;text-align:center;color:#777;font-size:.85
       <div>
         <h2 class="section-title">Lo que dice la gente</h2>
         <div class="rating-badge">
-          <span class="num" id="reviews-rating">4.5</span>
-          <div><div class="stars" id="reviews-stars">★★★★★</div><div class="count" id="reviews-count">216 reseñas</div></div>
+          <span class="num" id="reviews-rating">4.6</span>
+          <div><div class="stars" id="reviews-stars">★★★★★</div><div class="count" id="reviews-count">306 reseñas en Google</div></div>
         </div>
       </div>
       <a class="see-all-link" href="https://www.google.com/maps?q=Instinto+Hamburguesa+Roma+Norte+CDMX" target="_blank">Ver todas las reseñas en Google →</a>
     </div>
     <div class="reviews-slider" id="reviews-slider">
-      <div class="review-card"><p class="quote">Cargando reseñas...</p></div>
+      <!-- Reseñas reales de Google, elegidas por INSTINTO el 23 dic 2026 (texto sin editar) -->
+      <div class="review-card"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><p class="quote">"This was probably the best burger of my whole life. The cheese, the sauce, everything, perfection. The folks working there are super nice too! 💖"</p><div class="meta"><span class="author">Heaz K.</span><span class="time">15 nov 2026</span></div></div>
+      <div class="review-card"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><p class="quote">"La mejor hamburguesa vegetariana que he probado"</p><div class="meta"><span class="author">Mar S.</span><span class="time">6 dic 2026</span></div></div>
+      <div class="review-card"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><p class="quote">"Muy rico todo!! El local está super chido, diferente, rollo old school, Luz tenue, desperfectos y pared descubierta. Muy bien integrado!! La atención de 10 muchas gracias"</p><div class="meta"><span class="author">Pablo G.</span><span class="time">16 dic 2026</span></div></div>
+      <div class="review-card"><div class="stars" aria-label="4 de 5 estrellas">★★★★☆</div><p class="quote">"El paquete que tienen en promo, cumple con las 3B, muy amable el personal, rápidos y a destacar el sabor de su catsup 10/10 ⭐️"</p><div class="meta"><span class="author">H. Valencia</span><span class="time">12 dic 2026</span></div></div>
+      <div class="review-card"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><p class="quote">"Todo es buenísimo! Y excelente servicio"</p><div class="meta"><span class="author">Beatriz S.</span><span class="time">3 dic 2026</span></div></div>
+      <div class="review-card"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><p class="quote">"Everything made there....buns, ketchup, pickles, etc.  Super fresh and tasty. And Tony was very friendly.  I love a restaurant that sticks to basics and does them well!  Hoping to hit them up one more time before we leave."</p><div class="meta"><span class="author">Anne P.</span><span class="time">12 nov 2026</span></div></div>
+      <div class="review-card"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><p class="quote">"Omg if you visit Mexico City you have to come here. They handmake all of their sauces, including their ketchup. Their spicy bbq is one you’ll wish they bottled up and sold. Amazing, amazing. And they play great music! They’re so nice and accommodating and truly genuine— I will never get over it"</p><div class="meta"><span class="author">Lauren M.</span><span class="time">26 nov 2026</span></div></div>
+      <div class="review-card"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><p class="quote">"Wow, this place is amazing! I sat down at 4 on a Sunday and within half an hour every table was full - having tasted the food now I understand why! The burger was fabulous - tasty and tender with a soft brioche bun. The caesar salad was equally delicious and I can also highly recommend the onion rings which they make fresh to order. They have a good range of drinks on offer - I had a mango passionfruit mezcalita and it did not disappoint! 5 stars!"</p><div class="meta"><span class="author">Jonathan G.</span><span class="time">15 nov 2026</span></div></div>
     </div>
   </div>
 </section>
@@ -746,27 +754,6 @@ function showTab(name, btn){
 }
 </script>
 
-<script>
-fetch('/api/reviews')
-  .then(r => r.json())
-  .then(data => {
-    if (data.error) { console.error('Reseñas:', data.error); return; }
-    const slider = document.getElementById('reviews-slider');
-    const ratingEl = document.getElementById('reviews-rating');
-    const countEl = document.getElementById('reviews-count');
-    if (ratingEl && data.overallRating) ratingEl.textContent = data.overallRating.toFixed(1);
-    if (countEl && data.totalRatings) countEl.textContent = data.totalRatings + ' reseñas';
-    if (!data.reviews || !data.reviews.length) return;
-    slider.innerHTML = data.reviews.map(rv => `
-      <div class="review-card">
-        <div class="stars">${'★'.repeat(rv.rating)}${'☆'.repeat(5-rv.rating)}</div>
-        <p class="quote">"${rv.text}"</p>
-        <div class="meta"><span class="author">${rv.author}</span><span class="time">${rv.relativeTime}</span></div>
-      </div>
-    `).join('');
-  })
-  .catch(err => console.error('Error cargando reseñas:', err));
-</script>
 
 <style>
 .wa-float{position:fixed;left:clamp(14px,2.5vw,28px);bottom:clamp(14px,2.5vw,28px);z-index:300;display:inline-flex;align-items:center;gap:10px;padding:14px 20px;min-height:48px;background:#25D366;color:#fff;font-family:var(--font-body,sans-serif);font-size:16px;font-weight:700;line-height:1;text-decoration:none;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:background .2s ease,transform .2s ease}
